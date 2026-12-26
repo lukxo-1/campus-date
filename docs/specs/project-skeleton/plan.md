@@ -28,6 +28,7 @@
 | `src/main/resources/application.yml` | 应用名、默认端口与健康检查暴露配置 |
 | `src/test/java/com/lukxo/campusdate/HealthEndpointTest.java` | 随机端口的真实 HTTP 验收测试 |
 | `.gitignore` | 排除构建产物、日志和本地配置 |
+| `.gitattributes` | 统一文本换行，并保留 Windows Wrapper 的 CRLF 工作区格式 |
 | `README.md` | 环境要求、运行与测试说明 |
 | `docs/specs/project-skeleton/verification.md` | 实际红绿测试与最终验收记录 |
 
@@ -186,7 +187,7 @@ management:
 
 **Interfaces:** 消费真实应用与随机端口 TestRestTemplate；验证健康信息范围及未开放路径。
 
-- [ ] **Step 1：补充以下测试。** 对已由框架和现有配置满足的行为，明确作为边界回归验证，不伪造一次失败或声称新增红绿循环。
+- [x] **Step 1：补充以下测试。** 对已由框架和现有配置满足的行为，明确作为边界回归验证，不伪造一次失败或声称新增红绿循环。
 
 ```java
 @Test
@@ -211,8 +212,8 @@ void undefinedBusinessEndpointReturnsNotFound() {
 }
 ```
 
-- [ ] **Step 2：执行 `./mvnw -B -ntp verify`。** 预期 4 个测试通过，并生成 `target/campus-date-0.0.1-SNAPSHOT.jar`。
-- [ ] **Step 3：提交 `test: verify health endpoint exposure boundaries`。** 不为已经满足的默认行为增加多余生产代码。
+- [x] **Step 2：执行 `./mvnw -B -ntp verify`。** 预期 4 个测试通过，并生成 `target/campus-date-0.0.1-SNAPSHOT.jar`。
+- [x] **Step 3：提交 `test: verify health endpoint exposure boundaries`。** 不为已经满足的默认行为增加多余生产代码。
 
 ## Task 3：独立运行验收、文档与交付
 

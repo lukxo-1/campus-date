@@ -24,4 +24,28 @@ class HealthEndpointTest {
         assertThat(response.getBody()).isNotNull();
         assertThat(response.getBody().path("status").asText()).isEqualTo("UP");
     }
+
+    @Test
+    void healthEndpointDoesNotExposeComponentDetails() {
+        ResponseEntity<JsonNode> response = restTemplate.getForEntity("/actuator/health", JsonNode.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getBody()).isNotNull();
+        assertThat(response.getBody().has("components")).isFalse();
+        assertThat(response.getBody().has("details")).isFalse();
+    }
+
+    @Test
+    void environmentEndpointIsNotExposed() {
+        ResponseEntity<String> response = restTemplate.getForEntity("/actuator/env", String.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+    }
+
+    @Test
+    void undefinedBusinessEndpointReturnsNotFound() {
+        ResponseEntity<String> response = restTemplate.getForEntity("/api/not-defined", String.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+    }
 }
