@@ -83,4 +83,4 @@ assertThatThrownBy(() -> new BusinessException(ErrorCode.SUCCESS))
 - [x] 检查 JAR 包目录：包含五个通用类、不包含测试演示 Controller 和 DTO、不包含 Lombok。
 - [x] 独立启动 JAR，通过 HTTP 检查健康响应、404 统一结构和演示接口不存在，关闭本次启动进程。
 - [x] 更新 README 使用说明、规格状态与验证记录，执行 `git diff --check` 后提交。
-- [ ] 检查远程没有并行修改，快进合入 main 并推送，核对工作区干净且本地与远程提交一致。
+- [x] 检查远程没有并行修改，快进合入 main 并推送，核对工作区干净且本地与远程提交一致。
