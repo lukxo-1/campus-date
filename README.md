@@ -18,6 +18,8 @@
 | Spring Boot | 3.5.16，使用 Spring MVC |
 | Maven | 3.9.11，由 Maven Wrapper 固定 |
 | Actuator | 健康检查 |
+| Lombok | 使用 Spring Boot 管理的版本，编译期简化样板代码，不打入可执行 JAR |
+| Hutool | 5.8.48，提供按需使用的通用工具 |
 | JUnit 5 / Spring Boot Test | 随机端口的真实 HTTP 测试 |
 
 MySQL、Redis/Redisson 与消息队列将随具体功能按需接入，当前构建与启动无需运行这些服务。
