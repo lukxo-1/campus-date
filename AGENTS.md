@@ -58,6 +58,18 @@
 - 系统异常对外返回通用错误码和安全提示，服务端记录错误堆栈，不将底层异常消息直接返回调用方。
 - 请求协议或校验异常保留正确的 HTTP 状态与必要响应头，使用稳定的参数错误提示。
 
+## 接口路径与环境配置
+
+- 通过各环境 YAML 的 `server.servlet.context-path: /api` 统一应用接口前缀；Controller 只声明应用内相对路径，不重复填写 `/api`，不额外编写 Java 前缀配置类。
+- Actuator 也位于统一前缀下，健康检查对外地址为 `/api/actuator/health`。
+- 只保留 `application-local.yml` 和 `application-dev.yml` 两份环境 YAML，不额外建立公共 application.yml；启动时使用 `SPRING_PROFILES_ACTIVE` 或启动参数显式选择环境。
+- 测试由 Maven Surefire 默认选择 local；端口等运行参数允许由环境变量覆盖。
+- 当前 MySQL 与 Redis 均连接本地服务；本机连接与明文密码直接写入 application-local.yml，该文件必须被 Git 忽略且不得提交。
+- 远程仓库只提交 application-dev.yml，其中密码使用环境变量占位符；不引入 `.env`、配置导入或额外密码文件。
+- 业务持久化使用 MyBatis-Plus 的 Spring Boot 3 Starter；Mapper 放在对应业务的 mapper 包，通过 `@Mapper` 在应用根包下自动发现，避免再引入原生 MyBatis Starter 或重复配置类。
+- MyBatis-Plus 显式启用下划线转驼峰、默认使用 ASSIGN_ID 主键策略；分页、逻辑删除及自动填充在出现对应功能需求时再配置。
+- 消息队列、Redisson 分布式能力随对应功能需要再接入。
+
 ## Git：版本与演进管理
 
 - 项目远程仓库为 `https://github.com/lukxo-1/campus-date.git`，远程名称为 `origin`，主分支为 `main`。

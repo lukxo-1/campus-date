@@ -12,6 +12,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.io.IOException;
+import java.net.URI;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -22,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -42,7 +44,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Import(ApiFoundationHttpTest.TestEndpoints.class)
 class ApiFoundationHttpTest {
 
+    // TestRestTemplate 会自动将应用 context-path 加入相对请求地址。
     private static final String TEST_ROOT = "/test-api-foundation";
+
+    @LocalServerPort
+    private int port;
 
     @Autowired
     private TestRestTemplate restTemplate;
@@ -184,10 +190,20 @@ class ApiFoundationHttpTest {
 
     @Test
     void healthEndpointRetainsOriginalProtocol() throws Exception {
-        ResponseEntity<JsonNode> response = restTemplate.getForEntity("/actuator/health", JsonNode.class);
+        URI address = URI.create("http://localhost:" + port + "/api/actuator/health");
+        ResponseEntity<JsonNode> response = restTemplate.getForEntity(address, JsonNode.class);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isEqualTo(mapper.readTree("{\"status\":\"UP\"}"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/test-api-foundation/success", "/api/api/test-api-foundation/success", "/actuator/health"})
+    void businessEndpointIsNotAvailableWithoutPrefixOrWithDuplicatePrefix(String path) {
+        URI address = URI.create("http://localhost:" + port + path);
+        ResponseEntity<String> response = restTemplate.getForEntity(address, String.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
     }
 
     private ResponseEntity<JsonNode> postJson(String body) {
