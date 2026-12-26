@@ -26,6 +26,22 @@ MySQL、Redis/Redisson 与消息队列将随具体功能按需接入，当前构
 
 准备 JDK 17，并在项目根目录执行命令。首次运行 Wrapper 会下载指定版本的 Maven，首次构建会下载依赖，需要网络。
 
+本地项目根目录为 `ai-coding/campus-date/`，在 IDE 中打开该目录。目录组织如下：
+
+```text
+ai-coding/
+└── campus-date/        # Git 仓库与 Maven 工程根目录
+    ├── AGENTS.md
+    ├── README.md
+    ├── pom.xml
+    ├── mvnw
+    ├── mvnw.cmd
+    ├── .mvn/
+    ├── docs/
+    ├── src/
+    └── target/         # 本地构建产物，Git 忽略
+```
+
 运行测试并打包：
 
 ```bash

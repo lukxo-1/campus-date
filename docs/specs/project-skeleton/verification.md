@@ -65,3 +65,10 @@
 | SK-04 | 独立 JAR 使用 SERVER_PORT=18080 后，在 18080 响应 |
 | SK-05 | 自动化测试和两次独立启动的 env HTTP 404 |
 | SK-06 | Git 跟踪内容及忽略规则检查 |
+
+## 集成与项目目录整理
+
+- 骨架从 `feat/project-skeleton` 快进合入 `main`，合入后 `./mvnw -B -ntp verify` 通过；提交 `84d4205` 已推送至 `origin/main`，通过 `git ls-remote` 核对一致。
+- 按用户要求，将完整仓库从 `/Users/pp/ai-coding/` 迁入 `/Users/pp/ai-coding/campus-date/`，包含 `.git`、源码、文档、构建入口及 target；上级原有 `.workbuddy` 与 `.DS_Store` 保留。
+- 迁移后 Git 识别的仓库路径为 `/Users/pp/ai-coding/campus-date`，原有提交历史、main 分支和 origin 地址均正常。
+- 在新目录再次执行 `./mvnw -B -ntp clean verify`，4 个测试全部通过并完成打包。README 和 AGENTS.md 已说明新的工程根目录。

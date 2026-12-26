@@ -235,7 +235,7 @@ curl http://localhost:8080/actuator/health
 
 - [x] **Step 5：编写 verification.md。** 记录实际环境、红灯断言、转绿与重构结果、最终测试数量、独立 JAR 检查、依赖及 Git 忽略检查；不得将未执行检查写为通过。将规格状态更新为已完成并注明对应记录。
 - [x] **Step 6：最终核验与提交。** 执行 `./mvnw -B -ntp clean verify` 和 `git diff --check`，检查 `git status --short`，提交 `docs: document skeleton usage and verification results`。
-- [ ] **Step 7：集成。** 在未出现其他用户修改时，将当前分支快进合入 `main`，推送 `origin/main`，验证本地与远程提交一致。出现并行修改或推送冲突时先检查，不强制覆盖。
+- [x] **Step 7：集成。** 在未出现其他用户修改时，将当前分支快进合入 `main`，推送 `origin/main`，验证本地与远程提交一致。出现并行修改或推送冲突时先检查，不强制覆盖。
 
 ## 规格覆盖检查
 
