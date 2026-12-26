@@ -55,3 +55,7 @@
 - 远程提交只包含 dev 配置；local 未被 Git 跟踪并命中忽略规则，且此前未提交过。
 - 保留原有 ApiResponse.java 和 HealthEndpointTest.java 两处用户未提交修改，不纳入本轮提交。
 - 历史迭代文档中的旧健康路径及服务独立性描述保留为历史记录，当前行为以 README 和本规格为准。
+
+## Git 集成
+
+已快进合入 main 并推送提交 fc7689b。远程提交的资源目录仅含 application-dev.yml；application-local.yml 未跟踪且被忽略。用户原有两处未提交修改仍保留。
