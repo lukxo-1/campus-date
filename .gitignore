@@ -1,2 +1,14 @@
 .DS_Store
 .workbuddy/
+
+# Build output and logs
+target/
+*.log
+logs/
+
+# Local IDE and environment configuration
+.idea/
+*.iml
+.env
+.env.*
+!.env.example

@@ -35,7 +35,7 @@
 
 **Interfaces:** 消费 JDK 17 和 Maven 仓库；产出 `GET /actuator/health`，成功响应为 HTTP 200、`{"status":"UP"}`。
 
-- [ ] **Step 1：建立最小测试工程。** 创建以下 `pom.xml`，起初不引入 Actuator：
+- [x] **Step 1：建立最小测试工程。** 创建以下 `pom.xml`，起初不引入 Actuator：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -87,7 +87,7 @@ mvn -B -ntp org.apache.maven.plugins:maven-wrapper-plugin:3.3.4:wrapper -Dmaven=
 
 保留标准分发地址；仅当当前网络无法访问标准地址时，执行命令通过 `MVNW_REPOURL=https://maven.aliyun.com/repository/public` 覆盖，不提交个人 Maven 设置。
 
-- [ ] **Step 2：编写健康检查失败测试。** 新建 `HealthEndpointTest.java`。临时启动配置只存在于测试源码，确保测试先能启动一个真实 Web 服务，再观察缺少健康检查的 HTTP 404。
+- [x] **Step 2：编写健康检查失败测试。** 新建 `HealthEndpointTest.java`。临时启动配置只存在于测试源码，确保测试先能启动一个真实 Web 服务，再观察缺少健康检查的 HTTP 404。
 
 ```java
 package com.lukxo.campusdate;
@@ -125,8 +125,8 @@ class HealthEndpointTest {
 }
 ```
 
-- [ ] **Step 3：实际观察红灯。** 执行 `./mvnw -B -ntp -Dtest=HealthEndpointTest test`。预期 HTTP 状态断言失败：期望 200，实际 404。依赖下载失败、编译错误或端口冲突均不算有效红灯。
-- [ ] **Step 4：最小实现转绿。** 在 POM 的 dependencies 中加入以下依赖，再运行同一测试命令，预期 1 个测试通过。
+- [x] **Step 3：实际观察红灯。** 执行 `./mvnw -B -ntp -Dtest=HealthEndpointTest test`。预期 HTTP 状态断言失败：期望 200，实际 404。依赖下载失败、编译错误或端口冲突均不算有效红灯。
+- [x] **Step 4：最小实现转绿。** 在 POM 的 dependencies 中加入以下依赖，再运行同一测试命令，预期 1 个测试通过。
 
 ```xml
 <dependency>
@@ -135,7 +135,7 @@ class HealthEndpointTest {
 </dependency>
 ```
 
-- [ ] **Step 5：重构到真实启动入口。** 将测试内的临时启动配置提取为 `CampusDateApplication.java`，使用正式启动注解并补充命令行入口：
+- [x] **Step 5：重构到真实启动入口。** 将测试内的临时启动配置提取为 `CampusDateApplication.java`，使用正式启动注解并补充命令行入口：
 
 ```java
 package com.lukxo.campusdate;
@@ -180,7 +180,7 @@ management:
 
 再次执行 `./mvnw -B -ntp -Dtest=HealthEndpointTest test`，预期通过，验证测试已使用真实应用启动入口。
 
-- [ ] **Step 6：维护忽略规则并提交闭环。** `.gitignore` 保留已有内容并加入 `target/`、`*.log`、`logs/`、`.idea/`、`*.iml`、`.env`、`.env.*` 和 `!.env.example`。执行 `git diff --check`，检查构建产物未跟踪，提交 `feat: bootstrap Spring Boot application with health check`。
+- [x] **Step 6：维护忽略规则并提交闭环。** `.gitignore` 保留已有内容并加入 `target/`、`*.log`、`logs/`、`.idea/`、`*.iml`、`.env`、`.env.*` 和 `!.env.example`。执行 `git diff --check`，检查构建产物未跟踪，提交 `feat: bootstrap Spring Boot application with health check`。
 
 ## Task 2：补充健康检查的边界验收
 
