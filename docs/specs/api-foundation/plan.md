@@ -33,7 +33,7 @@
 
 ## 任务一：响应与错误码
 
-- [ ] 编写序列化契约测试，用独立的 JSON 字面量断言成功数据、无数据成功和失败结构：
+- [x] 编写序列化契约测试，用独立的 JSON 字面量断言成功数据、无数据成功和失败结构：
 
 ```java
 JsonNode actual = mapper.valueToTree(ApiResponse.success(Map.of("name", "示例")));
@@ -42,39 +42,39 @@ assertThat(actual).isEqualTo(mapper.readTree("""
         """));
 ```
 
-- [ ] 执行 `./mvnw -B -ntp -Dtest=ApiResponseTest test`。需要时补齐最小签名以编译，再检查结构或字段断言确实失败。
-- [ ] 逐步实现枚举和响应工厂，只读字段使用 Lombok，显式保留 JSON null 字段；失败工厂拒绝成功枚举。
-- [ ] 运行同一测试，确认通过后再整理职责和命名。
+- [x] 执行 `./mvnw -B -ntp -Dtest=ApiResponseTest test`。需要时补齐最小签名以编译，再检查结构或字段断言确实失败。
+- [x] 逐步实现枚举和响应工厂，只读字段使用 Lombok，显式保留 JSON null 字段；失败工厂拒绝成功枚举。
+- [x] 运行同一测试，确认通过后再整理职责和命名。
 
 ## 任务二：异常分类
 
-- [ ] 先写业务异常错误码保留和非法类别拒绝测试；系统异常测试断言 `getCause()` 为原始对象、`getMessage()` 保留内部上下文。
+- [x] 先写业务异常错误码保留和非法类别拒绝测试；系统异常测试断言 `getCause()` 为原始对象、`getMessage()` 保留内部上下文。
 
 ```java
 assertThatThrownBy(() -> new BusinessException(ErrorCode.SUCCESS))
         .isInstanceOf(IllegalArgumentException.class);
 ```
 
-- [ ] 执行 `./mvnw -B -ntp -Dtest=ExceptionTypeTest test`，观察明确的分类或 cause 断言失败。
-- [ ] 实现两个 RuntimeException 子类；业务异常显式校验类别，系统异常调用保留 cause 的父类构造方法。
-- [ ] 运行 `./mvnw -B -ntp -Dtest=ApiResponseTest,ExceptionTypeTest test`，通过后提交中文说明。
+- [x] 执行 `./mvnw -B -ntp -Dtest=ExceptionTypeTest test`，观察明确的分类或 cause 断言失败。
+- [x] 实现两个 RuntimeException 子类；业务异常显式校验类别，系统异常调用保留 cause 的父类构造方法。
+- [x] 运行 `./mvnw -B -ntp -Dtest=ApiResponseTest,ExceptionTypeTest test`，通过后提交中文说明。
 
 ## 任务三：真实 HTTP 异常转换
 
-- [ ] 新建 `@SpringBootTest(webEnvironment = RANDOM_PORT)` 测试，以 `@TestConfiguration` 显式导入测试 Controller；不 Mock 异常处理器、HTTP 请求或序列化。
-- [ ] 先写业务冲突 HTTP 409 和响应体断言，观察未处理时实际返回 500。
-- [ ] 新建 `GlobalExceptionHandler`，使用 `@RestControllerAdvice` 和 `@ExceptionHandler` 处理业务异常，运行对应测试至绿。
-- [ ] 再写 SystemException 与未知异常测试，断言 HTTP 500、固定错误体及不泄漏消息；使用真实日志 Appender 验证 ERROR 日志和 Throwable，不 Mock logger。
-- [ ] 为两条系统异常路径分别观察失败、实现、转绿。只有处理边界记录堆栈。
+- [x] 新建 `@SpringBootTest(webEnvironment = RANDOM_PORT)` 测试，以 `@TestConfiguration` 显式导入测试 Controller；不 Mock 异常处理器、HTTP 请求或序列化。
+- [x] 先写业务冲突 HTTP 409 和响应体断言，观察未处理时实际返回 500。
+- [x] 新建 `GlobalExceptionHandler`，使用 `@RestControllerAdvice` 和 `@ExceptionHandler` 处理业务异常，运行对应测试至绿。
+- [x] 再写 SystemException 与未知异常测试，断言 HTTP 500、固定错误体及不泄漏消息；使用真实日志 Appender 验证 ERROR 日志和 Throwable，不 Mock logger。
+- [x] 为两条系统异常路径分别观察失败、实现、转绿。只有处理边界记录堆栈。
 
 ## 任务四：参数与协议错误
 
-- [ ] 引入 `spring-boot-starter-validation`，创建只在测试中使用的 `@Valid @RequestBody` DTO，覆盖合法数据、单约束失败、多约束重复提示。
-- [ ] 先写字段校验测试，观察当前响应结构失败，再覆盖 `handleMethodArgumentNotValid`，将安全提示去重、排序、使用具名分隔符连接。
-- [ ] 参数化测试覆盖缺失请求体、非法 JSON、类型错误；先红后通过 `handleHttpMessageNotReadable` 转为固定格式提示。
-- [ ] 添加 404、405、415 以及其他框架 4xx 的 HTTP 测试，断言 405 的 Allow 和 415 的 Accept；框架返回的请求异常通过 `handleExceptionInternal` 按枚举映射，保留响应头。
-- [ ] 添加测试保证健康检查原有结构、仅返回固定协议字段，未知业务路径仍为 404。
-- [ ] 执行 `./mvnw -B -ntp verify`，检查所有测试与原骨架测试通过后提交。
+- [x] 引入 `spring-boot-starter-validation`，创建只在测试中使用的 `@Valid @RequestBody` DTO，覆盖合法数据、单约束失败、多约束重复提示。
+- [x] 先写字段校验测试，观察当前响应结构失败，再覆盖 `handleMethodArgumentNotValid`，将安全提示去重、排序、使用具名分隔符连接。
+- [x] 参数化测试覆盖缺失请求体、非法 JSON、类型错误；先红后通过 `handleHttpMessageNotReadable` 转为固定格式提示。
+- [x] 添加 404、405、415 以及其他框架 4xx 的 HTTP 测试，断言 405 的 Allow 和 415 的 Accept；框架返回的请求异常通过 `handleExceptionInternal` 按枚举映射，保留响应头。
+- [x] 添加测试保证健康检查原有结构、仅返回固定协议字段，未知业务路径仍为 404。
+- [x] 执行 `./mvnw -B -ntp verify`，检查所有测试与原骨架测试通过后提交。
 
 ## 任务五：交付验证
 
