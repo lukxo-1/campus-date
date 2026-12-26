@@ -16,6 +16,8 @@ Spring Boot、MySQL、Redis/Redisson 与消息队列。具体版本及组件选�
 
 完整开发约定见 [AGENTS.md](AGENTS.md)。
 
+当前讨论中的[项目架构与最小骨架规格](docs/specs/project-skeleton/spec.md)为待确认草案，尚未进入代码实现。
+
 ## 项目仓库
 
 [lukxo-1/campus-date](https://github.com/lukxo-1/campus-date)
