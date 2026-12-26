@@ -219,10 +219,10 @@ void undefinedBusinessEndpointReturnsNotFound() {
 
 **Interfaces:** 消费可执行 JAR；产出可复现的运行说明及实际验收记录。
 
-- [ ] **Step 1：验收默认配置。** 用 `java -jar target/campus-date-0.0.1-SNAPSHOT.jar` 启动；在 8080 空闲时验证 `/actuator/health` 返回 HTTP 200 和 `{"status":"UP"}`，随后终止本次启动的进程。若端口被占用，记录情况，不终止其他进程。
-- [ ] **Step 2：验收端口覆盖。** 选择空闲端口，例如 18080，执行 `SERVER_PORT=18080 java -jar target/campus-date-0.0.1-SNAPSHOT.jar`。检查该端口 `/actuator/health` 为 200、`/actuator/env` 为 404，随后终止本次启动的进程。
-- [ ] **Step 3：验证依赖边界。** 执行 `./mvnw -B -ntp dependency:tree`，检查没有 JDBC、Redis、Redisson、AMQP Starter；测试与独立启动均不提供这些服务的连接信息，不操作用户已有服务。
-- [ ] **Step 4：更新 README。** 写入 JDK 17 要求、Wrapper 首次联网要求及以下命令，移除“架构尚未确认”的过期说明：
+- [x] **Step 1：验收默认配置。** 用 `java -jar target/campus-date-0.0.1-SNAPSHOT.jar` 启动；在 8080 空闲时验证 `/actuator/health` 返回 HTTP 200 和 `{"status":"UP"}`，随后终止本次启动的进程。若端口被占用，记录情况，不终止其他进程。
+- [x] **Step 2：验收端口覆盖。** 选择空闲端口，例如 18080，执行 `SERVER_PORT=18080 java -jar target/campus-date-0.0.1-SNAPSHOT.jar`。检查该端口 `/actuator/health` 为 200、`/actuator/env` 为 404，随后终止本次启动的进程。
+- [x] **Step 3：验证依赖边界。** 执行 `./mvnw -B -ntp dependency:tree`，检查没有 JDBC、Redis、Redisson、AMQP Starter；测试与独立启动均不提供这些服务的连接信息，不操作用户已有服务。
+- [x] **Step 4：更新 README。** 写入 JDK 17 要求、Wrapper 首次联网要求及以下命令，移除“架构尚未确认”的过期说明：
 
 ```bash
 ./mvnw verify
@@ -233,8 +233,8 @@ SERVER_PORT=18080 java -jar target/campus-date-0.0.1-SNAPSHOT.jar
 curl http://localhost:8080/actuator/health
 ```
 
-- [ ] **Step 5：编写 verification.md。** 记录实际环境、红灯断言、转绿与重构结果、最终测试数量、独立 JAR 检查、依赖及 Git 忽略检查；不得将未执行检查写为通过。将规格状态更新为已完成并注明对应记录。
-- [ ] **Step 6：最终核验与提交。** 执行 `./mvnw -B -ntp clean verify` 和 `git diff --check`，检查 `git status --short`，提交 `docs: document skeleton usage and verification results`。
+- [x] **Step 5：编写 verification.md。** 记录实际环境、红灯断言、转绿与重构结果、最终测试数量、独立 JAR 检查、依赖及 Git 忽略检查；不得将未执行检查写为通过。将规格状态更新为已完成并注明对应记录。
+- [x] **Step 6：最终核验与提交。** 执行 `./mvnw -B -ntp clean verify` 和 `git diff --check`，检查 `git status --short`，提交 `docs: document skeleton usage and verification results`。
 - [ ] **Step 7：集成。** 在未出现其他用户修改时，将当前分支快进合入 `main`，推送 `origin/main`，验证本地与远程提交一致。出现并行修改或推送冲突时先检查，不强制覆盖。
 
 ## 规格覆盖检查
