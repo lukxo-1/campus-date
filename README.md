@@ -8,6 +8,8 @@
 
 已建立最小后端工程：应用启动入口、健康检查、真实 HTTP 测试和 Maven Wrapper。
 
+已实现接口通用基础：统一响应、集中错误码、业务异常、系统异常、全局异常处理及请求体参数校验。
+
 采用单体应用、单 Maven 模块、按业务分包的结构。业务包在开发对应功能时创建，包内按需划分 Controller、Service、Mapper 和数据对象。
 
 ## 技术基线
@@ -18,6 +20,7 @@
 | Spring Boot | 3.5.16，使用 Spring MVC |
 | Maven | 3.9.11，由 Maven Wrapper 固定 |
 | Actuator | 健康检查 |
+| Validation | 使用 Spring Boot 管理的 Jakarta Bean Validation 实现，校验请求体参数 |
 | Lombok | 使用 Spring Boot 管理的版本，编译期简化样板代码，不打入可执行 JAR |
 | Hutool | 5.8.48，提供按需使用的通用工具 |
 | JUnit 5 / Spring Boot Test | 随机端口的真实 HTTP 测试 |
@@ -96,6 +99,26 @@ MVNW_REPOURL=https://maven.aliyun.com/repository/public ./mvnw verify
 
 该变量只改变 Wrapper 的 Maven 分发下载地址；项目依赖镜像通过个人 `~/.m2/settings.xml` 配置，不提交个人配置或凭据。
 
+## 接口通用基础
+
+业务接口显式返回 `ApiResponse<T>`，成功示例：
+
+```json
+{"code":0,"message":"操作成功","data":null}
+```
+
+响应工厂提供 `success(data)`、`success()`、`failure(errorCode)` 及带安全提示的失败响应。HTTP 状态与错误码分开表达，参数错误返回 400、业务冲突返回 409、应用系统异常返回 500。
+
+- `common.api.ErrorCode`：集中定义错误码、中文提示、HTTP 状态与错误类别；新增业务错误在对应功能迭代中定义。
+- `common.exception.BusinessException`：表达可预期的规则不满足，只接受业务类别错误枚举。
+- `common.exception.SystemException`：在需要补充上下文的技术边界保留原始原因；未知异常也有单独的系统兜底处理。
+- `common.exception.GlobalExceptionHandler`：统一处理应用和 Spring MVC 异常，保留 HTTP 状态及必要响应头。系统故障记录堆栈，对外使用安全提示。
+- 请求体使用 `@Valid` 及 Jakarta 校验注解，约束提示使用中文。多个失败提示去重、排序后连接；非法 JSON 使用固定提示，不返回原始异常信息。
+
+错误码和状态通过枚举或框架常量表达，遵守禁止魔法值规范。健康检查保持 `{"status":"UP"}`，不自动套用业务响应。
+
+用于验证各类失败的演示 Controller 和请求对象仅存在于测试源码，不随应用发布。
+
 ## 开发方式
 
 - **SDD（规格驱动开发）**：先明确当前功能的业务规则与验收标准。
@@ -104,11 +127,17 @@ MVNW_REPOURL=https://maven.aliyun.com/repository/public ./mvnw verify
 
 完整开发约定见 [AGENTS.md](AGENTS.md)。
 
-本轮工程文档：
+工程骨架文档：
 
 - [架构与骨架规格](docs/specs/project-skeleton/spec.md)
 - [实施计划](docs/specs/project-skeleton/plan.md)
 - [测试与验收记录](docs/specs/project-skeleton/verification.md)
+
+接口通用基础文档：
+
+- [接口契约与异常分类规格](docs/specs/api-foundation/spec.md)
+- [实施计划](docs/specs/api-foundation/plan.md)
+- [测试与验收记录](docs/specs/api-foundation/verification.md)
 
 ## 项目仓库
 
