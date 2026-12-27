@@ -12,6 +12,8 @@
 
 应用接口统一使用 `/api` 前缀，仅保留本地和开发两份环境 YAML，已接入本机 MySQL 与 Redis。
 
+已完成学生注册：必填用户名、学号和两次密码，用户名与学号分别唯一，密码使用 BCrypt 哈希存储。
+
 采用单体应用、单 Maven 模块、按业务分包的结构。业务包在开发对应功能时创建，包内按需划分 Controller、Service、Mapper 和数据对象。
 
 ## 技术基线
@@ -60,6 +62,14 @@ ai-coding/
 CREATE DATABASE IF NOT EXISTS campus_date
     CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 ```
+
+用户表结构已经审阅确认，首次部署空数据库时手工执行建表脚本（已有表时不要重复执行）：
+
+```bash
+mysql -h 127.0.0.1 -u root -p campus_date < docs/sql/001-create-app-user.sql
+```
+
+应用启动和测试不会自动创建业务表。当前集成测试会连接本地服务，创建并清理自己的临时账号。
 
 本地的 application-local.yml 直接填写本机连接信息及明文密码，该文件已被 Git 忽略，不上传远程。当前工作区已经配置好；首次克隆仓库时，复制开发环境配置为本地文件，再将其中的连接信息和密码替换为本机实际值：
 
@@ -178,6 +188,42 @@ Controller 只声明应用内相对路径；例如声明 `/examples` 后，对�
 
 用于验证各类失败的演示 Controller 和请求对象仅存在于测试源码，不随应用发布。
 
+## 学生注册
+
+接口：`POST /api/users/register`，请求类型为 `application/json`。
+
+```json
+{
+  "username": "student_demo",
+  "studentNo": "00123456",
+  "password": "ExamplePass123!",
+  "confirmPassword": "ExamplePass123!"
+}
+```
+
+用户名为 4～32 位字母、数字或下划线；学号为 1～32 位字母或数字，保留前导零。两者分别唯一，不区分大小写。
+密码至少 8 个 Unicode 字符、UTF-8 编码不超过 72 字节，不能全为空白，两次输入必须原样一致，不自动去除空格。
+
+成功返回 HTTP 200：
+
+```json
+{
+  "code": 0,
+  "message": "操作成功",
+  "data": {
+    "userId": "2137033143335059458",
+    "username": "student_demo",
+    "studentNo": "00123456"
+  }
+}
+```
+
+`userId` 使用字符串表示，避免前端整数精度损失。输入无效返回 HTTP 400；用户名被占用返回 409/40901，学号被占用返回 409/40902，无法细分的唯一冲突返回 409/40903。
+
+数据库通过两个独立唯一索引保证并发唯一性，查询仅用于提前提供提示。注册成功不自动登录、不返回令牌，也不代表已通过学校身份核验。
+
+密码使用 Spring Security Crypto 的 BCrypt 实现，计算强度为 10；当前不启用 Spring Security Web 过滤链。响应与日志不输出密码、确认密码或密码哈希；MyBatis SQL 参数日志已关闭，避免写入时泄漏哈希。
+
 ## 开发方式
 
 - **SDD（规格驱动开发）**：先明确当前功能的业务规则与验收标准。
@@ -203,6 +249,13 @@ Controller 只声明应用内相对路径；例如声明 `/examples` 后，对�
 - [规格](docs/specs/api-prefix-and-profiles/spec.md)
 - [实施计划](docs/specs/api-prefix-and-profiles/plan.md)
 - [测试与验收记录](docs/specs/api-prefix-and-profiles/verification.md)
+
+学生注册文档：
+
+- [注册规格](docs/specs/student-registration/spec.md)
+- [已确认用户表结构](docs/specs/student-registration/schema-review.md)
+- [实施计划](docs/specs/student-registration/plan.md)
+- [测试与验收记录](docs/specs/student-registration/verification.md)
 
 ## 项目仓库
 
