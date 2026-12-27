@@ -52,3 +52,7 @@
 - local 配置保留在本机且未跟踪；远程只更新不含真实密码的 dev 配置。
 - 原有 ApiResponse.java 与 HealthEndpointTest.java 的用户修改保持原样，不纳入本次提交。
 - 测试中的错误和 SQL 日志来自红灯验证阶段；最终配置和最终验证未泄漏密码或哈希。
+
+## Git 集成结果
+
+已快进合入 main 并推送提交 22d50b7，通过远程引用核对本地与 origin/main 一致。远程资源目录仍只有 application-dev.yml，原有两处用户修改保留在本机。

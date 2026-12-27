@@ -74,4 +74,4 @@ assertThat(response.getBody().path("data").path("userId").isTextual()).isTrue();
 - [x] 检查 JAR 只有密码组件而无 Security Web 过滤链和测试类，local 配置仍未跟踪。
 - [x] 独立运行 JAR，真实注册并校验数据库哈希、安全响应和重复 409；只清理本次验收账号，停止验收进程。
 - [x] 更新 README、需求状态、schema-review.md 和验证记录；记录真实建表及测试结果。
-- [ ] 只提交本轮变更，快进合入 main 并推送，核对远程与保留的用户修改。
+- [x] 只提交本轮变更，快进合入 main 并推送，核对远程与保留的用户修改。
