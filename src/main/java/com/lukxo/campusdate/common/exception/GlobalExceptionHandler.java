@@ -16,6 +16,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+/**
+ * 统一异常响应边界：业务失败返回明确提示，系统失败记录堆栈并隐藏内部细节。
+ * 框架异常保留 HTTP 状态和必要响应头，避免错误请求被改写为成功响应。
+ */
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
@@ -45,6 +49,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     protected ResponseEntity<Object> handleMethodArgumentNotValid(
             MethodArgumentNotValidException exception, HttpHeaders headers,
             HttpStatusCode status, WebRequest request) {
+        // 只使用应用定义的校验提示，不回显被拒绝的值；排序去重使响应保持稳定。
         String message = exception.getBindingResult().getAllErrors().stream()
                 .map(DefaultMessageSourceResolvable::getDefaultMessage)
                 .filter(Objects::nonNull)
@@ -64,6 +69,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(errorCode.getHttpStatus()).body(ApiResponse.failure(errorCode));
     }
 
+    /** 在统一边界记录一次系统堆栈，响应使用固定提示，避免重复日志和内部信息泄漏。 */
     @ExceptionHandler(SystemException.class)
     public ResponseEntity<ApiResponse<Void>> handleSystemException(SystemException exception) {
         log.error("系统技术故障", exception);

@@ -1,5 +1,6 @@
 package com.lukxo.campusdate.user.validation;
 
+/** 注册输入的长度、格式及中文提示，集中维护，避免校验规则中散落魔法值。 */
 public final class RegistrationRules {
 
     public static final int MIN_PASSWORD_CODE_POINTS = 8;

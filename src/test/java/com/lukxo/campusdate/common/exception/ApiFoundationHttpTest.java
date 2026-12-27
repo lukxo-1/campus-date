@@ -11,6 +11,8 @@ import com.lukxo.campusdate.common.api.ErrorCode;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import java.io.IOException;
 import java.net.URI;
 import java.util.Map;
@@ -281,13 +283,19 @@ class ApiFoundationHttpTest {
         }
     }
 
-    record ValidationRequest(
-            @NotBlank(message = NAME_REQUIRED)
-            @Size(min = NAME_MIN_LENGTH, max = NAME_MAX_LENGTH, message = NAME_LENGTH_INVALID) String name,
-            @NotBlank(message = NAME_REQUIRED) String alias) {
+    @Getter
+    @NoArgsConstructor
+    static class ValidationRequest {
         private static final String NAME_REQUIRED = "名称不能为空";
         private static final String NAME_LENGTH_INVALID = "名称长度必须为2至20个字符";
         private static final int NAME_MIN_LENGTH = 2;
         private static final int NAME_MAX_LENGTH = 20;
+
+        @NotBlank(message = NAME_REQUIRED)
+        @Size(min = NAME_MIN_LENGTH, max = NAME_MAX_LENGTH, message = NAME_LENGTH_INVALID)
+        private String name;
+
+        @NotBlank(message = NAME_REQUIRED)
+        private String alias;
     }
 }

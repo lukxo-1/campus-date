@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 
+/** 统一错误契约，集中维护业务码、对外提示、HTTP 状态与错误类别。 */
 @Getter
 @RequiredArgsConstructor
 public enum ErrorCode {
@@ -25,6 +26,7 @@ public enum ErrorCode {
     private final HttpStatus httpStatus;
     private final Category category;
 
+    /** 框架异常按 HTTP 类别映射，保留安全提示，不暴露原始异常内容。 */
     public static ErrorCode fromHttpStatus(HttpStatusCode status) {
         if (status.is5xxServerError()) {
             return SYSTEM_ERROR;

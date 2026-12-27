@@ -22,14 +22,14 @@
 | 文件（生产 Java 根目录为 src/main/java/com/lukxo/campusdate） | 职责 |
 | --- | --- |
 | `docs/sql/001-create-app-user.sql` | 已确认 DDL，手工执行，非启动脚本 |
-| `user/model/RegisterRequest.java` | 四个输入字段，标准与组合约束，不生成包含密码的 toString |
-| `user/model/RegisteredUser.java` | 只含 String userId、username、studentNo 的响应 |
-| `user/model/AppUser.java` | 映射 app_user，排除密码的序列化与日志输出 |
+| `user/dto/UserRegisterDTO.java` | 四个输入字段，标准与组合约束，不生成包含密码的 toString |
+| `user/vo/UserRegisterVO.java` | 只含 String userId、username、studentNo 的响应 |
+| `user/entity/UserEntity.java` | 映射 app_user，排除密码的序列化与日志输出 |
 | `user/validation/RegistrationRules.java` | 具名长度、正则和提示常量 |
 | `user/validation/ValidRegistration.java` | 类型级密码组合校验注解 |
 | `user/validation/RegistrationValidator.java` | ConstraintValidator，码点、UTF-8 字节、确认密码一致性 |
-| `user/mapper/UserMapper.java` | BaseMapper<AppUser>，@Mapper 自动发现 |
-| `user/service/RegistrationService.java` | `RegisteredUser register(RegisterRequest request)`，唯一性预查询、哈希、插入及冲突转换 |
+| `user/mapper/UserMapper.java` | BaseMapper<UserEntity>，@Mapper 自动发现 |
+| `user/service/RegistrationService.java` | `UserRegisterVO register(UserRegisterDTO request)`，唯一性预查询、哈希、插入及冲突转换 |
 | `user/controller/RegistrationController.java` | `POST /users/register`，@Valid 请求与统一响应 |
 | `config/PasswordConfiguration.java` | PasswordEncoder Bean，成熟 BCrypt 实现，强度使用具名常量 |
 | `common/api/ErrorCode.java` | 增加用户名、学号、通用注册冲突三个业务错误码 |
@@ -57,7 +57,7 @@ assertThat(response.getBody().path("data").path("userId").isTextual()).isTrue();
 
 - [x] 参数化 HTTP 测试覆盖必填、非法用户名/学号、长度、密码过短、全空白、超过 72 字节、确认密码不匹配；断言 400 且数据库没有对应记录。
 - [x] 执行 `./mvnw -B -ntp '-Dtest=RegistrationHttpTest#invalidRegistrationIsRejectedWithoutInsert' test`，观察无校验时接受请求或返回错误状态的红灯。
-- [x] 为 RegisterRequest 添加标准字段校验和 ValidRegistration 类型级校验，RegistrationValidator 用 codePointCount、UTF-8 字节和原样相等检查密码。
+- [x] 为 UserRegisterDTO 添加标准字段校验和 ValidRegistration 类型级校验，RegistrationValidator 用 codePointCount、UTF-8 字节和原样相等检查密码。
 - [x] 新增合法边界测试：32 位字段、72 字节密码、8 个补充平面字符，以及两账号相同密码的不同哈希。执行 RegistrationHttpTest 验证正确结果。
 
 ## 任务三：重复与并发

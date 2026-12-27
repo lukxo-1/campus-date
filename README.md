@@ -16,6 +16,18 @@
 
 采用单体应用、单 Maven 模块、按业务分包的结构。业务包在开发对应功能时创建，包内按需划分 Controller、Service、Mapper 和数据对象。
 
+### 业务对象职责
+
+| 类型 | 当前注册模块示例 | 职责 |
+| --- | --- | --- |
+| Entity（持久化实体） | `user.entity.UserEntity` | 对应 app_user 表，供 Mapper 和业务内部处理使用 |
+| DTO（数据传输对象） | `user.dto.UserRegisterDTO` | 承接注册请求、参数校验和确认密码 |
+| VO（接口返回对象） | `user.vo.UserRegisterVO` | 只返回 userId、username、studentNo 三个安全字段 |
+
+Controller 接收 DTO；Service 将需要入库的字段显式映射到 Entity，经 Mapper 写入后构造 VO；Controller 用 ApiResponse 包装 VO 返回。Entity 不直接充当请求或响应对象，确认密码不进入 Entity。
+
+对象采用普通 Java 类和成员变量，配合 Lombok 生成必要方法，不使用 record。核心类和关键逻辑用中文注释说明职责及原因，不重复解释普通赋值。
+
 ## 技术基线
 
 | 组件 | 版本或用途 |
@@ -256,6 +268,8 @@ Controller 只声明应用内相对路径；例如声明 `/examples` 后，对�
 - [已确认用户表结构](docs/specs/student-registration/schema-review.md)
 - [实施计划](docs/specs/student-registration/plan.md)
 - [测试与验收记录](docs/specs/student-registration/verification.md)
+
+对象职责与代码注释的重构说明见[重构规格与验收](docs/specs/user-object-boundaries/spec.md)。
 
 ## 项目仓库
 

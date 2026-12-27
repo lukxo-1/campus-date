@@ -5,6 +5,7 @@ import lombok.Getter;
 
 import java.util.Objects;
 
+/** 可预期的业务规则失败，只携带已定义的业务错误码与安全提示。 */
 @Getter
 public class BusinessException extends RuntimeException {
 

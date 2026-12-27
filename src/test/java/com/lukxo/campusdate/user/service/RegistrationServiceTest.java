@@ -4,8 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lukxo.campusdate.common.api.ErrorCode;
 import com.lukxo.campusdate.common.exception.BusinessException;
 import com.lukxo.campusdate.user.mapper.UserMapper;
-import com.lukxo.campusdate.user.model.AppUser;
-import com.lukxo.campusdate.user.model.RegisterRequest;
+import com.lukxo.campusdate.user.entity.UserEntity;
+import com.lukxo.campusdate.user.dto.UserRegisterDTO;
 import java.sql.SQLException;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,14 +33,14 @@ class RegistrationServiceTest {
     private PasswordEncoder passwordEncoder;
 
     private RegistrationService service;
-    private RegisterRequest request;
+    private UserRegisterDTO request;
 
     @BeforeEach
     void setUp() {
         service = new RegistrationService(userMapper, passwordEncoder);
         request = new ObjectMapper().convertValue(Map.of(
                 "username", "regtest_mock", "studentNo", "009999",
-                "password", "TestPassword123!", "confirmPassword", "TestPassword123!"), RegisterRequest.class);
+                "password", "TestPassword123!", "confirmPassword", "TestPassword123!"), UserRegisterDTO.class);
         when(passwordEncoder.encode(request.getPassword())).thenReturn("test-only-hash");
     }
 
@@ -52,7 +52,7 @@ class RegistrationServiceTest {
     })
     void uniqueIndexConflictBecomesMatchingBusinessError(String index, ErrorCode expected) {
         SQLException cause = new SQLException("Duplicate entry 'synthetic' for key 'app_user." + index + "'", "23000", 1062);
-        when(userMapper.insert(any(AppUser.class))).thenThrow(new DuplicateKeyException("test database conflict", cause));
+        when(userMapper.insert(any(UserEntity.class))).thenThrow(new DuplicateKeyException("test database conflict", cause));
 
         assertThatThrownBy(() -> service.register(request)).isInstanceOfSatisfying(BusinessException.class,
                 exception -> org.assertj.core.api.Assertions.assertThat(exception.getErrorCode()).isEqualTo(expected));
@@ -61,7 +61,7 @@ class RegistrationServiceTest {
     @Test
     void unrelatedDatabaseFailureIsNotMisreportedAsDuplicateRegistration() {
         var failure = new DataAccessResourceFailureException("synthetic connection failure");
-        when(userMapper.insert(any(AppUser.class))).thenThrow(failure);
+        when(userMapper.insert(any(UserEntity.class))).thenThrow(failure);
 
         assertThatThrownBy(() -> service.register(request)).isSameAs(failure);
     }
@@ -70,14 +70,14 @@ class RegistrationServiceTest {
     void unrecognizedSqlErrorIsNotRewrittenAsRegistrationConflict() {
         var cause = new SQLException("synthetic unexpected database error", "HY000", 9999);
         var failure = new DuplicateKeyException("synthetic exception wrapper", cause);
-        when(userMapper.insert(any(AppUser.class))).thenThrow(failure);
+        when(userMapper.insert(any(UserEntity.class))).thenThrow(failure);
 
         assertThatThrownBy(() -> service.register(request)).isSameAs(failure);
     }
 
     @Test
     void duplicateWithoutDriverDetailsUsesSafeGenericConflict() {
-        when(userMapper.insert(any(AppUser.class))).thenThrow(new DuplicateKeyException("synthetic duplicate"));
+        when(userMapper.insert(any(UserEntity.class))).thenThrow(new DuplicateKeyException("synthetic duplicate"));
 
         assertThatThrownBy(() -> service.register(request)).isInstanceOfSatisfying(BusinessException.class,
                 exception -> org.assertj.core.api.Assertions.assertThat(exception.getErrorCode())
