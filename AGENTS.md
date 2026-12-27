@@ -78,6 +78,9 @@
 - 当前 MySQL 与 Redis 均连接本地服务；本机连接与明文密码直接写入 application-local.yml，该文件必须被 Git 忽略且不得提交。
 - 远程仓库只提交 application-dev.yml，其中密码使用环境变量占位符；不引入 `.env`、配置导入或额外密码文件。
 - 业务持久化使用 MyBatis-Plus 的 Spring Boot 3 Starter；Mapper 放在对应业务的 mapper 包，通过 `@Mapper` 在应用根包下自动发现，避免再引入原生 MyBatis Starter 或重复配置类。
+- 简单 CRUD 和单表条件查询优先使用 MyBatis-Plus；多表关联、复杂统计及复杂动态 SQL 写入 `src/main/resources/mapper/<业务>/<Mapper名>.xml`，Java Mapper 声明对应方法。
+- XML namespace 必须对应 Java Mapper 全限定名，语句 id 与方法名一致；参数通过 `#{}` 绑定，多参数使用 `@Param` 明确名称，不在 Service 中拼接 SQL。
+- 各环境通过 `mybatis-plus.mapper-locations: classpath*:/mapper/**/*.xml` 加载 XML，避免重复定义 MyBatis-Plus 已提供的基础 CRUD。
 - MyBatis-Plus 显式启用下划线转驼峰、默认使用 ASSIGN_ID 主键策略；分页、逻辑删除及自动填充在出现对应功能需求时再配置。
 - 消息队列、Redisson 分布式能力随对应功能需要再接入。
 

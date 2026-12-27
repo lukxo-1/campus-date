@@ -167,7 +167,18 @@ java -jar target/campus-date-0.0.1-SNAPSHOT.jar --spring.profiles.active=dev
 
 使用适配 Spring Boot 3 的 `mybatis-plus-spring-boot3-starter`，不重复引入原生 MyBatis Starter。业务 Mapper 放在 `com.lukxo.campusdate` 下对应业务的 mapper 包，添加 `@Mapper` 即可自动发现。
 
-两份环境配置显式启用下划线转驼峰，默认主键策略为 `ASSIGN_ID`，关闭 MP 启动横幅。ID 由应用生成，前端数据传输格式在业务接口设计时确定。当前通过测试专用 Mapper 的只读查询验证真实数据库连接，没有创建业务实体或业务表。
+两份环境配置显式启用下划线转驼峰，默认主键策略为 `ASSIGN_ID`，关闭 MP 启动横幅。ID 由应用生成，注册接口以字符串返回用户编号。数据库连接由只读查询测试验证，注册业务通过 UserEntity 与 UserMapper 操作已审阅创建的 app_user 表。
+
+Java Mapper 和 SQL XML 分开存放：
+
+```text
+src/main/java/com/lukxo/campusdate/user/mapper/UserMapper.java
+src/main/resources/mapper/user/UserMapper.xml
+```
+
+简单 CRUD 和单表条件查询使用 MyBatis-Plus；多表关联、复杂统计或复杂动态 SQL 写入 XML，Service 调用 Mapper 方法。XML 的 namespace 对应接口全限定名，语句 id 对应方法名；参数使用 `#{}` 绑定，多参数配合 `@Param`。
+
+两份环境均配置 `mybatis-plus.mapper-locations: classpath*:/mapper/**/*.xml`。当前注册没有复杂 SQL，UserMapper.xml 仅声明 namespace，不重复编写基础 CRUD。
 
 Windows 可使用 `mvnw.cmd verify` 等对应命令；当前实际验证环境为 macOS。
 
