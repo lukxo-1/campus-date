@@ -14,6 +14,9 @@ public enum ErrorCode {
     NOT_FOUND(40400, "请求的资源不存在", HttpStatus.NOT_FOUND, Category.REQUEST),
     METHOD_NOT_ALLOWED(40500, "请求方法不受支持", HttpStatus.METHOD_NOT_ALLOWED, Category.REQUEST),
     BUSINESS_CONFLICT(40900, "业务状态冲突", HttpStatus.CONFLICT, Category.BUSINESS),
+    USERNAME_ALREADY_EXISTS(40901, "用户名已存在", HttpStatus.CONFLICT, Category.BUSINESS),
+    STUDENT_NO_ALREADY_EXISTS(40902, "学号已注册", HttpStatus.CONFLICT, Category.BUSINESS),
+    REGISTRATION_CONFLICT(40903, "注册信息已存在", HttpStatus.CONFLICT, Category.BUSINESS),
     UNSUPPORTED_MEDIA_TYPE(41500, "请求内容类型不受支持", HttpStatus.UNSUPPORTED_MEDIA_TYPE, Category.REQUEST),
     SYSTEM_ERROR(50000, "系统繁忙，请稍后重试", HttpStatus.INTERNAL_SERVER_ERROR, Category.SYSTEM);
 

@@ -3,9 +3,11 @@ package com.lukxo.campusdate.common.exception;
 import com.lukxo.campusdate.common.api.ErrorCode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -21,10 +23,14 @@ class ExceptionTypeTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ErrorCode.class, names = "BUSINESS_CONFLICT", mode = EnumSource.Mode.EXCLUDE)
+    @MethodSource("nonBusinessCodes")
     void businessExceptionRejectsNonBusinessCodes(ErrorCode errorCode) {
         assertThatThrownBy(() -> new BusinessException(errorCode))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    static Stream<ErrorCode> nonBusinessCodes() {
+        return Arrays.stream(ErrorCode.values()).filter(code -> code.getCategory() != ErrorCode.Category.BUSINESS);
     }
 
     @Test
