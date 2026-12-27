@@ -29,7 +29,8 @@
 | `user/validation/ValidRegistration.java` | 类型级密码组合校验注解 |
 | `user/validation/RegistrationValidator.java` | ConstraintValidator，码点、UTF-8 字节、确认密码一致性 |
 | `user/mapper/UserMapper.java` | BaseMapper<UserEntity>，@Mapper 自动发现 |
-| `user/service/RegistrationService.java` | `UserRegisterVO register(UserRegisterDTO request)`，唯一性预查询、哈希、插入及冲突转换 |
+| `user/service/RegistrationService.java` | `UserRegisterVO register(UserRegisterDTO request)` 业务接口与方法契约 |
+| `user/service/impl/RegistrationServiceImpl.java` | 实现业务接口，负责唯一性预查询、哈希、插入及冲突转换 |
 | `user/controller/RegistrationController.java` | `POST /users/register`，@Valid 请求与统一响应 |
 | `config/PasswordConfiguration.java` | PasswordEncoder Bean，成熟 BCrypt 实现，强度使用具名常量 |
 | `common/api/ErrorCode.java` | 增加用户名、学号、通用注册冲突三个业务错误码 |

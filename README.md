@@ -28,6 +28,15 @@ Controller 接收 DTO；Service 将需要入库的字段显式映射到 Entity�
 
 对象采用普通 Java 类和成员变量，配合 Lombok 生成必要方法，不使用 record。核心类和关键逻辑用中文注释说明职责及原因，不重复解释普通赋值。
 
+Service 接口与实现分开，Controller 通过构造方法依赖接口。当前注册服务结构为：
+
+```text
+user/service/
+├── RegistrationService.java             # 注册业务接口与方法契约
+└── impl/
+    └── RegistrationServiceImpl.java     # 注册流程、密码编码与持久化实现
+```
+
 ## 技术基线
 
 | 组件 | 版本或用途 |
@@ -270,6 +279,8 @@ Controller 只声明应用内相对路径；例如声明 `/examples` 后，对�
 - [测试与验收记录](docs/specs/student-registration/verification.md)
 
 对象职责与代码注释的重构说明见[重构规格与验收](docs/specs/user-object-boundaries/spec.md)。
+
+Service 接口与实现分离说明见[重构规格与验收](docs/specs/service-interface/spec.md)。
 
 ## 项目仓库
 

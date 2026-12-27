@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lukxo.campusdate.common.api.ErrorCode;
 import com.lukxo.campusdate.common.exception.BusinessException;
 import com.lukxo.campusdate.user.mapper.UserMapper;
+import com.lukxo.campusdate.user.service.impl.RegistrationServiceImpl;
 import com.lukxo.campusdate.user.entity.UserEntity;
 import com.lukxo.campusdate.user.dto.UserRegisterDTO;
 import java.sql.SQLException;
@@ -37,7 +38,7 @@ class RegistrationServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new RegistrationService(userMapper, passwordEncoder);
+        service = new RegistrationServiceImpl(userMapper, passwordEncoder);
         request = new ObjectMapper().convertValue(Map.of(
                 "username", "regtest_mock", "studentNo", "009999",
                 "password", "TestPassword123!", "confirmPassword", "TestPassword123!"), UserRegisterDTO.class);
